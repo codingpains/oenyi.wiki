@@ -119,3 +119,30 @@ Should scale up or down an image remaining within the boundaries of the desired 
 1. - Call `original_image.resize(arguments: desired_width, desired_height)`.
 1. - Return modified `original_image`
 1. **EndIf**
+
+## Compress to quality.
+Should enqueue a call to `doCompress` with the passed parameters.
+
+#### compress(parameters: quality)
+
+1. Let `quality` a Number from 0 to 100.
+1. Let `queue` be a queue of funcitons to execute.
+1. Let `instance` be the refence to this `oenyim` object.
+1. Push a call to `doCompress(arguments: quality)`.
+1. Return `instance`.
+
+## Do Compress
+Should compress the image to the relative quality provided as argument.
+
+#### doCompress(parameters: quality)
+
+1. Let `quality` a Number from 0 to 100.
+1. Let `original_image` be a `gm` instance that loads the image located at source.
+1. Let `mime` be the mime type of the `original_image`.
+1. Call `original_image.format()`.
+1. Set `mime` to the result of calling `original_image.format()`.
+1. **If** `mime` is not `'png'` or `'jpeg'`.
+1. --  return `CompressionError`.
+1. **Else**
+1. --  Call `original_image.quality(arguments: quality)`
+1. **EndIf** 
