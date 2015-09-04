@@ -1,2 +1,2 @@
 #Specs
-* [Technical Spec](technical spec)
+* [Technical Spec](Oenyi Technical Spec)
