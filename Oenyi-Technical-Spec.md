@@ -1,4 +1,4 @@
-#Oenyim technical specification.
+#Oenyi technical specification.
 
 ## Get image size
 Should get the width and height of the given image.
@@ -11,16 +11,16 @@ Should get the width and height of the given image.
 4. Return `size`.
 
 ## Image Has Portrait Ratio
-Should tell if the given image sizes are of a portraig aspect ratio. (Tall and narrow).
+Should tell if the given image sizes are of a portrait aspect ratio. (Tall and narrow).
 
 #### isPortrait(parameters: {width, height})
 
 1. Let params be an object with parameters `width`, `height`.
 1. **If** `width` < `height`.
 1. - Return true
-1. **Else** 
+1. **Else**
 1. - Return false
-1. **EndIf** 
+1. **EndIf**
 
 
 ## Resize
@@ -29,8 +29,8 @@ Should enqueue a call to `doResize` with the passed parameters.
 #### resize(parameters: params{width, height, method});
 
 1. Let params be an object with parameters `width`, `height` and `method`.
-1. Let `queue` be a queue of funcitons to execute.
-1. Let `instance` be the refence to this `oenyim` object.
+1. Let `queue` be a queue of functions to execute.
+1. Let `instance` be the reference to this `oenyi` object.
 1. Push a call to `doResize(arguments: params)`.
 1. Return `instance`.
 
@@ -42,7 +42,7 @@ Should scale up or down an image to the proportions provided and using the metho
 1. Let params be an object with parameters `width`, `height` and `method`.
 1. Let `width` be the desired width for the image.
 1. Let `height` be the desired height for the image.
-1. Let `method` be the method name to use for the resize. 
+1. Let `method` be the method name to use for the resize.
 1. Let `ret` be the value to return.
 1. **If** `method` equals `'cover'`.
 1. - Call `resizeByCover(arguments: {width, height})`.
@@ -50,7 +50,7 @@ Should scale up or down an image to the proportions provided and using the metho
 1. **Else**
 1. - Call `resizeByContain(arguments: {width, height})`.
 1. - Set `ret` to the result of calling `resizeByContain`.
-1. **EndIf** 
+1. **EndIf**
 
 ## Resize by cover method.
 Should scale up or down an image until it completly covers a given area, the resulting image must not be distorted, therefore a resize and crop algorithm is needed.
@@ -74,11 +74,11 @@ Should scale up or down an image until it completly covers a given area, the res
 1. **If** `original_ratio` equals `destiny_ratio`.
 1.  - Call `original_image.resize(arguments: destiny_width, destiny_height)`.
 1.  - Return modified `original_image`.
-1. **EndIf**. 
+1. **EndIf**.
 1. **If** `original_ratio` is bigger than `destiny_ratio`.
 1. - `crop_y` remains fixed at 0.
 1. - Let `crop_height` be the height to apply in the crop.
-1. - Let `crop_width` be the width to aplly in the crop. 
+1. - Let `crop_width` be the width to aplly in the crop.
 1. - Initialize `crop_height` to `original_height`.
 1. - Initialize `crop_width` to `destinyheight * r2`.
 1. - Set `crop_x` `(original_width - crop_width) / 2`.
@@ -112,7 +112,7 @@ Should scale up or down an image remaining within the boundaries of the desired 
 1. - Set `original_ratio` to `original_height / original_width`.
 1. - Set `desired_width` to `desired_height / original_ratio`.
 1. - Call `original_image.resize(arguments: desized_height, desired_height)`.
-1. - Return modified `original_image`. 
+1. - Return modified `original_image`.
 1. **Else**.
 1. - Set `original_ratio` to `original_width / original_height`.
 1. - Set `desired_height` to `original_width / original_ratio`.
@@ -126,8 +126,8 @@ Should enqueue a call to `doCompress` with the passed parameters.
 #### compress(parameters: quality)
 
 1. Let `quality` a Number from 0 to 100.
-1. Let `queue` be a queue of funcitons to execute.
-1. Let `instance` be the refence to this `oenyim` object.
+1. Let `queue` be a queue of functions to execute.
+1. Let `instance` be the reference to this `oenyi` object.
 1. Push a call to `doCompress(arguments: quality)`.
 1. Return `instance`.
 
@@ -145,4 +145,4 @@ Should compress the image to the relative quality provided as argument.
 1. --  return `CompressionError`.
 1. **Else**
 1. --  Call `original_image.quality(arguments: quality)`
-1. **EndIf** 
+1. **EndIf**
